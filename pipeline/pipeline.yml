@@ -1,0 +1,37 @@
+name: nyc-taxi
+schedule: "daily"
+start_date: "2022-01-01"
+
+default_connections:
+  duckdb: duckdb-default
+  
+variables:
+  taxi_types:
+    type: array
+    items:
+      type: string
+    default: ["yellow"]
+  start_date:
+    type: string
+    default: "2021-01-01"
+  end_date:
+    type: string
+    default: "2021-01-31"
+
+version: '3'
+
+tasks:
+  - name: trips
+    command: python ./pipeline/assets/ingestion/trips.py
+    params:
+      start_date: "{{ start_date }}"
+      end_date: "{{ end_date }}"
+      taxi_types: "{{ taxi_types }}"
+
+# -------------------------------------------------
+# Register assets (ingestion + reports, etc.)
+# -------------------------------------------------
+assets:
+  - path: ./assets/ingestion/trips.yml          # <-- registers the ingestion asset
+  - path: ./assets/reports/trips_report.sql    # <-- whatever report you have
+  # add any other assets you need here

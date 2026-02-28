@@ -1,0 +1,12 @@
+default_enviroment: default
+enviroments:
+    defaults:
+        connections:
+            duckdb:
+                - name: duckdb-default
+                  path: duckdb.db
+            chess:
+                - name: chess-default
+                  players:
+                    - Magnus Carlsen
+                    - Hikaru Nakamura
